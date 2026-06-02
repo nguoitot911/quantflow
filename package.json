@@ -1,0 +1,21 @@
+{
+  "name": "quantflow",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "nx serve",
+    "build": "nx run-many --target=build --all",
+    "lint": "nx run-many --target=lint --all",
+    "test": "nx run-many --target=test --all",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\""
+  },
+  "devDependencies": {
+    "nx": "latest",
+    "prettier": "^3.0.0",
+    "typescript": "^5.4.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ]
+}

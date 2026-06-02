@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:2-pg16
+    environment:
+      POSTGRES_USER: quantflow
+      POSTGRES_PASSWORD: quantflow
+      POSTGRES_DB: quantflow
+    ports:
+      - '5432:5432'
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+
+  api:
+    build: ./apps/api
+    ports:
+      - '3000:3000'
+    environment:
+      PORT: 3000
+      DB_HOST: timescaledb
+      DB_PORT: 5432
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      - timescaledb
+      - redis
+
+  web:
+    build: ./apps/web
+    ports:
+      - '5173:5173'
+    depends_on:
+      - api
+
+volumes:
+  timescaledb_data:

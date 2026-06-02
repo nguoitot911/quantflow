@@ -1,0 +1,28 @@
+{
+  "name": "@quantflow/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^4.28.0",
+    "@fastify/cors": "^9.0.0",
+    "@fastify/websocket": "^10.0.0",
+    "@fastify/jwt": "^8.0.0",
+    "bullmq": "^5.12.0",
+    "ioredis": "^5.4.0",
+    "pg": "^8.12.0",
+    "dotenv": "^16.4.0",
+    "@quantflow/shared": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.16.0",
+    "typescript": "^5.4.0",
+    "@types/node": "^20.14.0",
+    "@types/pg": "^8.11.0"
+  }
+}
